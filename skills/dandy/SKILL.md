@@ -4,9 +4,9 @@ description: >-
   Andy's end-to-end feature workflow: gather context (Linear issue, Figma,
   Claude artifacts, codebase), grill Andy in batches with /grilling, produce an
   HTML plan with a visual explanation and a task list, run an implementer +
-  reviewer subagent loop per task (default implementer: composer, default
-  reviewer: grok), do a final Claude review with a verdict, and open a PR only
-  if asked. Use only when the user explicitly invokes "dandy" or /dandy.
+  reviewer subagent loop per task (models set per repo in
+  .local/dandy/config.yml), do a final Claude review with a verdict, and open a
+  PR only if asked. Use only when the user explicitly invokes "dandy" or /dandy.
 ---
 
 # dandy
@@ -17,21 +17,39 @@ The workflow has a setup step (phase 0) and six phases. Phases 2 and 3 end with 
 
 ## Settings
 
-Read these from Andy's prompt before starting. Anything not mentioned uses the default.
+Settle these before starting. Andy's prompt wins, then the repo's config file (models only), then the default.
 
 | Setting | Default | Example override |
 |---|---|---|
-| Implementer model | `composer` (using cursor) | "use sonnet as implementer" |
-| Reviewer model | `grok` (using cursor) | "review with opus" |
+| Implementer model | config file | "use sonnet as implementer" |
+| Reviewer model | config file | "review with opus" |
 | Max review rounds per task | 3 | "max 2 rounds" |
 | Open PR at the end | no | "open a PR", "--pr", "and ship it" |
 | Base branch | main | "branch off <branch-name>" |
 
-Restate the active settings in one line when you start, so Andy can correct them early. For example: `Settings: implementer=composer, reviewer=grok, rounds=3, PR=no, base=main`.
+### Models config
+
+The models live in `.local/dandy/config.yml` in the repo's **main checkout**, never in a linked worktree. The file is untracked, so git doesn't carry it to new worktrees; reading it from the main checkout gives every worktree the same config, whichever tool created it. Find it from anywhere in the repo with:
+
+```bash
+echo "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.local/dandy/config.yml"
+```
+
+```yaml
+# <model>, plus the provider that runs it when it isn't the current harness's own
+implementer: composer (cursor)
+reviewer: grok (cursor)
+```
+
+- If the file is missing, create it with exactly the content above (after adding the exclude entry from "Working files") and tell Andy its path. If only one key is missing, use that key's value above and say so.
+- A model named in Andy's prompt applies to that run only. Change the file only when Andy asks to change the repo's models.
+- Run each model with whatever subagent mechanism the current harness has for it. If a configured model isn't available, stop and tell Andy; never swap in another one silently.
+
+Restate the active settings in one line when you start, with where the models came from, so Andy can correct them early. For example: `Settings: implementer=composer (cursor), reviewer=opus (prompt), rounds=3, PR=no, base=main; models from /path/to/repo/.local/dandy/config.yml`.
 
 ## Working files
 
-Keep everything for the run in `.local/dandy/<slug>/` at the repo root, where `<slug>` is the Linear issue ID (e.g. `PAS-412`) or a short kebab-case name if there's no issue:
+Keep everything for the run in `.local/dandy/<slug>/` at the root of the checkout the run lives in (only `config.yml` is shared from the main checkout), where `<slug>` is the Linear issue ID (e.g. `PAS-412`) or a short kebab-case name if there's no issue:
 
 ```
 .local/dandy/<slug>/
