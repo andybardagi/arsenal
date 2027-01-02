@@ -36,8 +36,8 @@ If the task needs one of these, do everything else, leave that part undone, and 
 3. **Change:** make the smallest change that fully solves the goal.
 4. **Prove it:** verify every change directly: a repro before and after, the repo's checks, or running the app for UI and runtime work. Delete temporary repro tests unless they clear the repo's testing bar.
 5. **Self-review:** read the full diff as a reviewer would (`tandy`'s `review.md`). Fix what you find, then re-prove.
-6. **Open the PR:** rebase onto the latest default branch, push, and open a non-draft PR with a short problem/fix summary, a **Verification** section (what you ran and what it showed; `Tests kept: none` is fine), and a **Decisions made while AFK** section. Attach screenshots when they help and you can upload them.
-7. **Babysit to green:** follow `babysit-pr` until CI is green and the review bots are answered. Prove each fix before pushing.
+6. **Open the PR:** rebase onto the latest default branch, push, and open a non-draft PR following the `pandy` skill for the body. Always include its **Decisions** section, titled **Decisions made while AFK**. In **Verification**, `Tests kept: none` is fine.
+7. **Babysit to green:** follow `babysit-pr` until CI is green and the review bots are answered. Prove each fix before pushing. If the fixes made the PR body stale, update it with `pandy`, including the door and risk.
 8. **Report** (see below), then stop.
 
 ## Ready gate
@@ -65,8 +65,8 @@ Stop early only when going on would be pointless or harmful: the task is already
 
 Andy reads this on return, so lead with what needs attention:
 
-1. **Needs you:** anything skipped (forbidden actions, unproven parts) and decisions worth a second look. Write "Nothing" if empty.
-2. **PR:** link, head commit, CI and review state.
+1. **Needs you:** anything skipped (forbidden actions, unproven parts), a one-way door or high risk, and decisions worth a second look. Write "Nothing" if empty.
+2. **PR:** link, door and risk, head commit, CI and review state.
 3. **What changed:** two or three lines.
 4. **Proof:** what you ran and what it showed.
 5. **Decisions made:** one line each, with the alternative you didn't take.

@@ -22,12 +22,13 @@ Review a diff against tandy (`SKILL.md` in this folder) and the task it implemen
 6. **Scope:** no changes outside the task's path, no unrequested backwards compatibility, no new dependency that wasn't approved in the plan.
 7. **Lean:** reuse instead of re-implementing (name the existing path), no single-use abstractions, no dead or commented-out code, no debug leftovers, no magic values.
 8. **Conventions:** comments, file placement and naming follow tandy and the repo.
+9. **PR claims (when there's a PR body with them):** do the door and risk match the diff under `pandy`'s rules? Is a module listed as composed actually extended, or a check claimed that didn't run? An understated door or risk is a must-fix.
 
 ## Output
 
 Number findings across groups so they can be referenced ("fix 2 and 4"):
 
-- **Must fix:** bugs, security, data loss, N+1 or unbounded queries, broken "Done when" criteria.
+- **Must fix:** bugs, security, data loss, N+1 or unbounded queries, broken "Done when" criteria, an understated door or risk in the PR body.
 - **Should fix:** missing tests, tandy rule violations, scope creep, duplication.
 - **Nice to have:** small simplifications.
 
