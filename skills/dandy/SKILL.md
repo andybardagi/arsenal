@@ -205,9 +205,9 @@ Be honest. A verdict that's softer than the code deserves defeats the purpose of
 
 ## Phase 6 — PR or finish
 
-**If Andy asked for a PR** (see Settings) and the verdict isn't BLOCK: push the branch and open a PR with `gh pr create` against the base branch.
+**If Andy asked for a PR** (see Settings) and the verdict isn't BLOCK: push the branch and open a PR against the base branch, following the `pandy` skill for the body.
 - Title: `[PAS-412] <feature title>`
-- Body: summary of the feature, link to the Linear issue and Figma, key decisions, the task list, how it was tested, and the notes from a SHIP WITH NOTES verdict. Don't paste working files or anything sensitive.
+- Beyond pandy's format, include: links to the Linear issue and Figma, the key decisions from the grilling, and the notes from a SHIP WITH NOTES verdict. Don't paste working files or anything sensitive.
 
 In T3, link the PR to this thread (`link_pull_request`). Share the PR link.
 
